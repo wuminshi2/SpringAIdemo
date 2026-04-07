@@ -1,0 +1,11 @@
+spring:
+  profiles:
+    active: dev
+  ai:
+    openai-sdk:
+      api-key: ${demo.ai.openai-sdk.api-key}
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-chat
+          temperature: 1.3

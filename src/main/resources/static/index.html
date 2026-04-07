@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+</div>
+
+<main class="layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">S</div>
+            <div>
+                <h1>Spring AI</h1>
+                <p>Intelligent Assistant</p>
+            </div>
+        </div>
+
+        <button id="newChatBtn" class="btn btn-new">
+            <span class="btn-icon">+</span> 新建会话
+        </button>
+
+        <nav class="nav-section">
+            <h2>功能分类</h2>
+            <button class="nav-item active" data-mode="chat">
+                <span class="nav-icon">&#9889;</span>
+                <span class="nav-label">对话助手</span>
+                <span class="nav-badge">Stream</span>
+            </button>
+            <button class="nav-item" data-mode="memory">
+                <span class="nav-icon">&#128200;</span>
+                <span class="nav-label">记忆对话</span>
+                <span class="nav-badge">Memory</span>
+            </button>
+            <button class="nav-item" data-mode="translate">
+                <span class="nav-icon">&#127760;</span>
+                <span class="nav-label">翻译助手</span>
+                <span class="nav-badge">i18n</span>
+            </button>
+        </nav>
+
+        <section id="paramsSection" class="nav-section hidden">
+            <h2>参数配置</h2>
+            <label id="sessionIdField" class="param-field hidden">
+                <span>会话 ID</span>
+                <input id="sessionIdInput" type="text" placeholder="default">
+            </label>
+            <label id="translateLangField" class="param-field hidden">
+                <span>目标语言</span>
+                <input id="langInput" type="text" placeholder="English">
+            </label>
+        </section>
+
+        <div class="sidebar-footer">
+            <span>Powered by DeepSeek</span>
+        </div>
+    </aside>
+
+    <section class="chat-panel">
+        <header class="chat-header">
+            <div class="header-info">
+                <div class="header-dot"></div>
+                <div>
+                    <h2 id="modeTitle">对话助手</h2>
+                    <p id="modeDesc">使用流式输出进行聊天</p>
+                </div>
+            </div>
+            <button id="stopBtn" class="btn btn-stop">停止生成</button>
+        </header>
+
+        <div id="messages" class="messages"></div>
+
+        <footer class="composer">
+            <div class="composer-inner">
+                <textarea id="messageInput" rows="1" placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+                <button id="sendBtn" class="btn btn-send">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+            </div>
+            <p class="composer-hint">Spring AI Demo &middot; 模型回复仅供参考</p>
+        </footer>
+    </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
